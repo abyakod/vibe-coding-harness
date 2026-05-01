@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vibe Coding: The Consistency Problem</title>
+  <meta name="description"
+    content="Interactive reference dashboard: why AI code breaks in production and how the BKM framework fixes it." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════ HERO ═══ -->
+  <header class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="container">
+      <div class="badge">🔬 BKM Reference · URLShortener Demo</div>
+      <h1 class="hero-title">
+        Vibe Coding:<br />
+        <span class="accent">The Consistency</span><br />
+        <span class="accent-dim">Problem</span>
+      </h1>
+      <p class="hero-sub">
+        Everyone vibe codes now. The problem is you get different bugs every time.
+        Spec + Harness + Skills = same correct result, every session.
+      </p>
+      <div class="hero-cta">
+        <a href="#pipeline" class="btn-primary">See the BKM Pipeline</a>
+        <a href="#comparison" class="btn-ghost">Chaos vs Engineered →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">3</span><span class="stat-label">Runs per Demo</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">4+1</span><span class="stat-label">Harness Layers</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">7</span><span class="stat-label">Bugs in Chaos</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-num">0</span><span class="stat-label">Bugs in Engineered</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════ PROBLEM ═══ -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="section-label">THE TRUTH</div>
+      <h2 class="section-title">The Production Reality Check</h2>
+      <p class="section-sub">Vibe coding gives you a 10× speed boost on day one and a 0.1× reliability score on day 90.
+      </p>
+
+      <div class="grid-3">
+        <div class="card card-danger">
+          <div class="card-icon">💣</div>
+          <h3>No Spec, No Idea</h3>
+          <p>AI can only build what you describe. If you haven't written it down, the AI fills the gap with
+            statistically plausible fiction.</p>
+        </div>
+        <div class="card card-danger">
+          <div class="card-icon">🌀</div>
+          <h3>Context Drift</h3>
+          <p>Every new session loses prior decisions. The AI starts contradicting itself by session 3. Your codebase
+            becomes architecturally incoherent.</p>
+        </div>
+        <div class="card card-danger">
+          <div class="card-icon">🎭</div>
+          <h3>Looks Right ≠ Is Right</h3>
+          <p>AI output passes the eye test and fails the harness. Validation logic that compiles but corrupts data
+            silently. No test catches it because there are no tests.</p>
+        </div>
+        <div class="card card-danger">
+          <div class="card-icon">🔮</div>
+          <h3>Hallucinated APIs</h3>
+          <p>The AI confidently calls methods that don't exist, passes wrong parameter types, and uses deprecated
+            interfaces — all in a single function body.</p>
+        </div>
+        <div class="card card-danger">
+          <div class="card-icon">🧨</div>
+          <h3>Silent Failures</h3>
+          <p>No error handling. Exceptions swallowed. State corrupted. The app works until it doesn't — and when it
+            doesn't, there's nothing in the logs.</p>
+        </div>
+        <div class="card card-danger">
+          <div class="card-icon">🪤</div>
+          <h3>Unmaintainable Code</h3>
+          <p>No types, no docs, no structure. The AI produced it, you shipped it, and now nobody — including the AI —
+            can safely modify it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ PIPELINE ═══ -->
+  <section class="section section-alt" id="pipeline">
+    <div class="container">
+      <div class="section-label">THE FRAMEWORK</div>
+      <h2 class="section-title">The BKM Pipeline</h2>
+      <p class="section-sub">Five disciplines. One pipeline. Nothing ships without clearing every gate.</p>
+
+      <div class="pipeline">
+        <div class="pipeline-step" data-step="1">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Product Planning First</h3>
+            <p>Write <code>context_spec.md</code> before any prompt. Define: what, who, why, success criteria, data
+              model, edge cases, out-of-scope. If you can't write it, you don't know what to build.</p>
+            <div class="step-artifact">📄 context_spec.md</div>
+          </div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="pipeline-step" data-step="2">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Context Engineering</h3>
+            <p>Build a session-scoped context pack before every AI session. Anchor: role, data model, constraints,
+              decisions already made, files in scope. Never prompt cold.</p>
+            <div class="step-artifact">📦 context_pack.md</div>
+          </div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="pipeline-step" data-step="3">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Structured Prompts</h3>
+            <p>Every prompt has 4 sections: [ROLE] [CONTEXT] [TASK] [CONSTRAINTS]. One task per prompt. Explicit line
+              limits. No freehand prompting for production features.</p>
+            <div class="step-artifact">📝 prompt_template</div>
+          </div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="pipeline-step" data-step="4">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>4-Layer Harness</h3>
+            <p>Written from the spec BEFORE the code. Smoke → Edge Cases → Contracts → Acceptance. Fails fast, fails
+              loudly. Code doesn't ship on a red harness. Ever.</p>
+            <div class="step-artifact">🔬 test_harness.py</div>
+          </div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="pipeline-step" data-step="5">
+          <div class="step-num">05</div>
+          <div class="step-content">
+            <h3>LLM + Human Judge</h3>
+            <p>LLM-as-Judge runs in CI: security scan, pattern compliance, readability. Human-as-Judge is the final gate
+              for business logic, auth, and architecture decisions.</p>
+            <div class="step-artifact">⚖️ llm_judge.py</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ HARNESS LAYERS ═══ -->
+  <section class="section" id="harness">
+    <div class="container">
+      <div class="section-label">LAYER 5</div>
+      <h2 class="section-title">Human vs LLM as Judge</h2>
+      <p class="section-sub">Not either/or — both, at the right moment.</p>
+
+      <div class="judge-grid">
+        <div class="judge-card judge-llm">
+          <div class="judge-tag">🤖 Automated · Runs in CI</div>
+          <h3>LLM-as-Judge</h3>
+          <p class="judge-desc">Semantic quality gate that catches what automated tests miss.</p>
+          <ul class="judge-list">
+            <li>✓ SQL injection from string interpolation</li>
+            <li>✓ Race conditions tests don't trigger</li>
+            <li>✓ Inconsistent error handling patterns</li>
+            <li>✓ Logging sensitive data accidentally</li>
+            <li>✓ Weak randomness / crypto anti-patterns</li>
+            <li>✓ Functions that look right but are dangerously confusing</li>
+          </ul>
+          <div class="judge-verdict judge-ship">Verdict: SHIP / SHIP WITH MINOR FIXES / DO NOT SHIP</div>
+        </div>
+        <div class="judge-card judge-human">
+          <div class="judge-tag">👤 Manual · Final Gate</div>
+          <h3>Human-as-Judge</h3>
+          <p class="judge-desc">Required for decisions that need judgment, not just pattern matching.</p>
+          <ul class="judge-list">
+            <li>✓ New data model or schema changes</li>
+            <li>✓ External API integrations</li>
+            <li>✓ Logic touching money, health, or auth</li>
+            <li>✓ Code running with elevated privileges</li>
+            <li>✓ Any changes to the harness itself</li>
+            <li>✓ Architectural decisions with long-term impact</li>
+          </ul>
+          <div class="judge-verdict judge-review">Requires: PR checklist + sign-off</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ COMPARISON ═══ -->
+  <section class="section section-alt" id="comparison">
+    <div class="container">
+      <div class="section-label">REFERENCE IMPLEMENTATION</div>
+      <h2 class="section-title">Chaos vs Engineered</h2>
+      <p class="section-sub">Same feature. Same AI. Profoundly different outcomes.</p>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-bugs" onclick="showTab('bugs')">🐛 The 7 Bugs</button>
+        <button class="tab" id="tab-code" onclick="showTab('code')">💻 Code Comparison</button>
+        <button class="tab" id="tab-harness" onclick="showTab('harness')">🔬 Harness Output</button>
+      </div>
+
+      <!-- Tab: Bugs -->
+      <div class="tab-content active" id="panel-bugs">
+        <p class="panel-intro">The <code>chaos/app.py</code> build is a composite of 3 AI runs. It contains <strong>7
+            production bugs</strong> that would take down a real service.</p>
+        <div class="bugs-table">
+          <div class="bug-row bug-critical">
+            <div class="bug-sev">CRITICAL</div>
+            <div class="bug-name">Hash Collisions</div>
+            <div class="bug-detail">Uses non-retry 6-char hashes. 1 in 50k probability of overwriting existing data.
+            </div>
+          </div>
+          <div class="bug-row bug-critical">
+            <div class="bug-sev">CRITICAL</div>
+            <div class="bug-name">No Persistence</div>
+            <div class="bug-detail">Data stored in global dict. All links vanished on every process restart.</div>
+          </div>
+          <div class="bug-row bug-high">
+            <div class="bug-sev">HIGH</div>
+            <div class="bug-name">SQL Injection</div>
+            <div class="bug-detail">Naive string interpolation in queries. Malicious URLs can DROP TABLE.</div>
+          </div>
+          <div class="bug-row bug-high">
+            <div class="bug-sev">HIGH</div>
+            <div class="bug-name">Atomic Race Condition</div>
+            <div class="bug-detail">Clicks incremented in Python, not SQL. Concurrent hits lose counts.</div>
+          </div>
+          <div class="bug-row bug-high">
+            <div class="bug-sev">HIGH</div>
+            <div class="bug-name">Enumerable Codes</div>
+            <div class="bug-detail">Uses sequential IDs. Competitors can crawl your entire database in minutes.</div>
+          </div>
+          <div class="bug-row bug-medium">
+            <div class="bug-sev">MEDIUM</div>
+            <div class="bug-name">No URL Validation</div>
+            <div class="bug-detail">Accepts "javascript:alert(1)" as a link. Open redirect/XSS vulnerability.</div>
+          </div>
+          <div class="bug-row bug-medium">
+            <div class="bug-sev">MEDIUM</div>
+            <div class="bug-name">Silent Failures</div>
+            <div class="bug-detail">Returns 404 for DB errors instead of logging. Impossible to debug.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Code Comparison -->
+      <div class="tab-content" id="panel-code">
+        <div class="code-compare">
+          <div class="code-panel code-bad">
+            <div class="code-header">
+              <span class="code-dot red"></span>
+              <span class="code-title">chaos/app.py — Composite Chaos</span>
+              <span class="code-lines">Vibe coding · 3 runs</span>
+            </div>
+            <pre class="code-block"><span class="c"># Run 1: Sequential IDs (Enumerable)</span>
+<span class="k">def</span> <span class="fn">shorten</span>(url):
+    id = len(db) + 1  <span class="bug">← Enumerable BUG</span>
+    db[id] = url
+    <span class="k">return</span> f"/{id}"
+
+<span class="c"># Run 2: Click Race Condition</span>
+<span class="k">def</span> <span class="fn">resolve</span>(id):
+    url = db[id]
+    clicks = db.get_clicks(id)
+    db.set_clicks(id, clicks + 1) <span class="bug">← RACE CONDITION</span>
+    <span class="k">return</span> redirect(url)
+
+<span class="c"># Run 3: No validation / XSS</span>
+<span class="c"># accepts "javascript:alert(1)"</span>
+<span class="bug">← 7 Annotated Production Bugs</span></pre>
+          </div>
+          <div class="code-panel code-good">
+            <div class="code-header">
+              <span class="code-dot green"></span>
+              <span class="code-title">engineered/app.py — BKM Applied</span>
+              <span class="code-lines">Engineered · 1 session</span>
+            </div>
+            <pre class="code-block"><span class="c"># Atomic increments in SQL</span>
+<span class="k">def</span> <span class="fn">resolve</span>(self, code: str) -> str:
+    self._conn.execute(
+        <span class="s">"UPDATE links SET clicks = clicks + 1 ..."</span>,
+        (code,)
+    ) <span class="ok">← ATOMIC UPDATE</span>
+    
+<span class="c"># Collision-resistant retry logic</span>
+<span class="k">def</span> <span class="fn">_generate_unique_code</span>(self):
+    <span class="k">for</span> _ <span class="k">in</span> range(5): <span class="c"># Retry logic</span>
+        code = self._generate_base62(6)
+        <span class="k">if</span> not self.get_by_code(code):
+            <span class="k">return</span> code <span class="ok">← COLLISION SAFE</span>
+
+<span class="ok">← Idempotent · Parameterized · Validated</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Harness -->
+      <div class="tab-content" id="panel-harness">
+        <div class="terminal" id="harness-terminal">
+          <div class="terminal-bar">
+            <span class="t-dot red"></span>
+            <span class="t-dot yellow"></span>
+            <span class="t-dot green"></span>
+            <span class="t-title">$ python demo_app/engineered/test_harness.py</span>
+          </div>
+          <div class="terminal-body" id="terminal-output">
+            <div class="t-line dim">Click "Run Harness" to simulate the output</div>
+          </div>
+          <div class="terminal-footer">
+            <button class="run-btn" id="run-harness-btn" onclick="runHarness()">▶ Run Harness</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ SKILL.md ═══ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-label">THE SKILL SYSTEM</div>
+      <h2 class="section-title">SKILL.md — Reusable AI Knowledge</h2>
+      <p class="section-sub">Encode your team's hard-won judgment into reusable skill files. Stop starting from zero
+        every session.</p>
+
+      <div class="skill-tree">
+        <div class="skill-root">
+          <div class="skill-node skill-main" onclick="toggleSkill('root')">
+            <span class="skill-icon">🧠</span>
+            <span>SKILL.md</span>
+            <span class="skill-badge">entry point</span>
+          </div>
+        </div>
+        <div class="skill-branches">
+          <div class="skill-branch" onclick="highlightSkill(this, 'planning')">
+            <div class="branch-line"></div>
+            <div class="skill-node skill-leaf">
+              <span class="skill-icon">📋</span>
+              <span>product_planning.md</span>
+              <span class="skill-badge badge-blue">BKM #1</span>
+            </div>
+            <p class="skill-desc">PRD template, context spec, planning phases, anti-patterns</p>
+          </div>
+          <div class="skill-branch" onclick="highlightSkill(this, 'context')">
+            <div class="branch-line"></div>
+            <div class="skill-node skill-leaf">
+              <span class="skill-icon">🎯</span>
+              <span>context_engineering.md</span>
+              <span class="skill-badge badge-purple">BKM #2</span>
+            </div>
+            <p class="skill-desc">Context pack template, 5 laws, session workflow, context smells</p>
+          </div>
+          <div class="skill-branch" onclick="highlightSkill(this, 'harness')">
+            <div class="branch-line"></div>
+            <div class="skill-node skill-leaf">
+              <span class="skill-icon">🔬</span>
+              <span>harness_engineering.md</span>
+              <span class="skill-badge badge-green">BKM #3</span>
+            </div>
+            <p class="skill-desc">4+1 layer model, harness template, principles, CI integration</p>
+          </div>
+          <div class="skill-branch" onclick="highlightSkill(this, 'prompts')">
+            <div class="branch-line"></div>
+            <div class="skill-node skill-leaf">
+              <span class="skill-icon">✍️</span>
+              <span>prompt_patterns.md</span>
+              <span class="skill-badge badge-orange">BKM #4+5</span>
+            </div>
+            <p class="skill-desc">4 prompt templates, LLM-as-Judge, Human-as-Judge gate, full pipeline</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ CHECKLIST ═══ -->
+  <section class="section section-alt" id="checklist">
+    <div class="container">
+      <div class="section-label">SHIP GATE</div>
+      <h2 class="section-title">Pre-Ship BKM Checklist</h2>
+      <p class="section-sub">Every checkbox. Every time. No exceptions.</p>
+
+      <div class="checklist-grid">
+        <div class="checklist-group">
+          <h4>📋 Planning</h4>
+          <label class="check-item"><input type="checkbox" id="c1" /> <span>context_spec.md exists and all sections
+              filled</span></label>
+          <label class="check-item"><input type="checkbox" id="c2" /> <span>Acceptance criteria are concrete and
+              testable</span></label>
+          <label class="check-item"><input type="checkbox" id="c3" /> <span>Out-of-scope is explicitly
+              listed</span></label>
+          <label class="check-item"><input type="checkbox" id="c4" /> <span>At least 5 edge cases
+              documented</span></label>
+        </div>
+        <div class="checklist-group">
+          <h4>🎯 Context</h4>
+          <label class="check-item"><input type="checkbox" id="c5" /> <span>Context pack written for this
+              session</span></label>
+          <label class="check-item"><input type="checkbox" id="c6" /> <span>Session goal is one sentence</span></label>
+          <label class="check-item"><input type="checkbox" id="c7" /> <span>"Decisions Already Made" is
+              current</span></label>
+          <label class="check-item"><input type="checkbox" id="c8" /> <span>Files in scope explicitly
+              listed</span></label>
+        </div>
+        <div class="checklist-group">
+          <h4>🔬 Harness</h4>
+          <label class="check-item"><input type="checkbox" id="c9" /> <span>Harness Layer 1 (smoke)
+              passes</span></label>
+          <label class="check-item"><input type="checkbox" id="c10" /> <span>Harness Layer 2 (edge cases)
+              passes</span></label>
+          <label class="check-item"><input type="checkbox" id="c11" /> <span>Harness Layer 3 (contracts)
+              passes</span></label>
+          <label class="check-item"><input type="checkbox" id="c12" /> <span>Harness Layer 4 (acceptance)
+              passes</span></label>
+        </div>
+        <div class="checklist-group">
+          <h4>⚖️ Judge</h4>
+          <label class="check-item"><input type="checkbox" id="c13" /> <span>LLM Judge: SHIP or SHIP WITH MINOR
+              FIXES</span></label>
+          <label class="check-item"><input type="checkbox" id="c14" /> <span>All CRITICAL issues from LLM Judge
+              resolved</span></label>
+          <label class="check-item"><input type="checkbox" id="c15" /> <span>Human Review PR checklist
+              completed</span></label>
+          <label class="check-item"><input type="checkbox" id="c16" /> <span>Human sign-off for applicable trigger
+              conditions</span></label>
+        </div>
+      </div>
+
+      <div class="checklist-status" id="checklist-status">
+        <div class="status-bar">
+          <div class="status-fill" id="status-fill" style="width:0%"></div>
+        </div>
+        <div class="status-text" id="status-text">0 / 16 checks completed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <div class="footer-logo">VibeSafe</div>
+          <p>The reference implementation for production-grade AI-assisted development.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Skills</h5>
+            <a href="#">SKILL.md</a>
+            <a href="#">product_planning.md</a>
+            <a href="#">context_engineering.md</a>
+            <a href="#">harness_engineering.md</a>
+            <a href="#">prompt_patterns.md</a>
+          </div>
+          <div class="footer-col">
+            <h5>Demo App</h5>
+            <a href="#">chaos/app.py</a>
+            <a href="#">engineered/app.py</a>
+            <a href="#">test_harness.py</a>
+            <a href="#">llm_judge.py</a>
+          </div>
+          <div class="footer-col">
+            <h5>Article</h5>
+            <a href="#">Medium Article</a>
+            <a href="#">GitHub Repo</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Vibe Coding is 10% Prompting, 90% Harness Engineering · Built with BKMs applied</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

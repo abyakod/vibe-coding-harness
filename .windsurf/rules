@@ -1,0 +1,32 @@
+# Windsurf Cascade Rules — Vibe Coding Harness
+# Committed to git — shared across the whole team.
+# All Cascade sessions for this repo load this file.
+
+## Role
+Senior Python engineer working on a BKM reference implementation.
+Type hints required. No bare exceptions. Parameterized SQL only.
+
+## Stack
+Python 3.11+ · stdlib only · SQLite WAL mode
+
+## Session Rules
+1. Re-anchor at the start of every session — never "continue from last time"
+2. One concern per session — one feature, one layer, one testable deliverable
+3. Run the harness after every significant change
+4. Log decisions in CLAUDE.md after every accepted architectural choice
+
+## Invariants
+- No f-string SQL — `?` placeholders only
+- No external dependencies without explicit approval
+- ShortLink and all data objects are frozen dataclasses
+- `demo_app/chaos/app.py` is intentionally buggy — never touch it
+- Human writes the harness — never auto-generate test_harness.py
+
+## Credit Guidance
+- Use a fast/cheap model (e.g. Flash) for planning and spec work
+- Use a capable model (e.g. Sonnet) for implementation
+- Restart a fresh Cascade flow for significantly different tasks
+
+## Commands
+- `python3 demo_app/engineered/test_harness.py` — run harness (must pass before PR)
+- `python3 demo_app/llm_judge.py` — LLM-as-Judge (run before PR, requires API key)

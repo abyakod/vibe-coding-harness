@@ -1,0 +1,35 @@
+# Cursor Rules — Vibe Coding Harness
+# Applies to: all Python files in demo_app/
+
+## Role
+Senior Python engineer. Type hints required. No bare exceptions.
+Parameterized SQL only. Docstrings on all public methods.
+
+## Stack
+Python 3.11+ · stdlib only · SQLite via sqlite3 (WAL mode)
+
+## Key Invariants — Never Violate
+- No f-string SQL. All queries must use `?` placeholders with parameter tuples.
+- No bare `except:` — catch specific exception types.
+- No external dependencies added without explicit user approval.
+- ShortLink is a frozen dataclass — do not make it mutable.
+- `demo_app/chaos/app.py` is intentionally buggy — do not fix it.
+
+## Harness First Rule
+- `test_harness.py` must be updated BEFORE `app.py` for any feature change.
+- Never let the AI write `test_harness.py` — human writes the harness.
+
+## Files in Scope (default)
+- `demo_app/engineered/app.py` — MODIFY
+- `demo_app/engineered/test_harness.py` — EXTEND (layer 4 only for new features)
+
+## Files Out of Scope
+- `demo_app/chaos/` — do not touch
+- `demo_app/engineered/context_spec.md` — frozen
+
+## Commands
+- `python3 demo_app/engineered/test_harness.py` — run the harness
+- `python3 demo_app/llm_judge.py` — run LLM-as-Judge (requires ANTHROPIC_API_KEY)
+
+## Known Tech Debt (do not extend)
+See `docs/technical-debt.md`
