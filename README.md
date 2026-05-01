@@ -2,7 +2,7 @@
 
 > *A complete reference implementation of the BKM framework for production-grade AI-assisted development.*
 >
-> Companion repo for the [Medium article](./new-Medium_article.md) by [Amarnath Byakod](https://medium.com/@abyakod).
+> Companion repo for the [Medium article](https://medium.com/@abyakod/vibe-coding-is-10-prompting-90-skills-spec-harness-engineering-a04c34296d0f) by [Amarnath Byakod](https://medium.com/@abyakod).
 
 ---
 
